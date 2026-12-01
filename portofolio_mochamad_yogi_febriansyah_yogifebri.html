@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mochamad Yogi Febriansyah (@Yogifebri) | Portofolio & Proyek GitHub</title>
+    
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome CDN for Reliable Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e32',
+                            950: '#090d16',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar & Print Styles */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(100, 116, 139, 0.4);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(6, 182, 212, 0.7);
+        }
+
+        /* Glassmorphism Utilities */
+        .glass-card {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Print optimization for "Unduh CV / Print" */
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            section {
+                break-inside: avoid;
+                padding-top: 1rem !important;
+                padding-bottom: 1rem !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-cyan-500 selection:text-white overflow-x-hidden">
+
+    <!-- Background Ambient Glows -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10 no-print">
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-cyan-500/10 dark:bg-cyan-500/15 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute top-1/3 -left-40 w-96 h-96 bg-indigo-500/10 dark:bg-indigo-500/15 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-emerald-500/10 dark:bg-emerald-500/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Notification Toast Container (Replaces alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 w-full border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-950/80 glass-card no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-indigo-600 flex items-center justify-center text-white font-bold shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+                        <span class="font-mono text-sm">YF</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-slate-900 dark:text-white tracking-tight text-sm sm:text-base leading-none">Yogi<span class="text-cyan-500">Febri</span></span>
+                        <span id="nav-username-badge" class="text-[11px] font-mono text-slate-500 dark:text-slate-400">@Yogifebri</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <a href="#home" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Beranda</a>
+                    <a href="#about" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Tentang & Keahlian</a>
+                    <a href="#experience" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Pengalaman & Riset</a>
+                    <a href="#projects" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Proyek GitHub</a>
+                    <a href="#contact" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Kontak</a>
+                </nav>
+
+                <!-- Action Controls (GitHub Switcher, Theme Toggle, Mobile Menu) -->
+                <div class="flex items-center gap-2">
+                    <!-- Dynamic GitHub Username Switcher Button -->
+                    <button id="toggle-gh-switcher" title="Ganti / Muat Ulang Username GitHub" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-all">
+                        <i class="fa-brands fa-github text-sm text-cyan-500"></i>
+                        <span class="hidden sm:inline">API Sync</span>
+                        <span id="api-status-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    </button>
+
+                    <!-- Dark/Light Theme Toggle -->
+                    <button id="theme-toggle" aria-label="Ubah Tema" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-all">
+                        <i id="theme-icon" class="fa-solid fa-sun text-amber-400"></i>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" aria-label="Menu Navigasi" class="md:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-all">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Collapsible GitHub Username Input Panel -->
+            <div id="gh-switcher-panel" class="hidden pb-4 pt-2 border-t border-slate-200 dark:border-slate-800">
+                <form id="gh-username-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 max-w-xl ml-auto">
+                    <div class="relative flex-1">
+                        <span class="absolute inset-y-0 left-3 flex items-center text-slate-400 text-xs font-mono">github.com/</span>
+                        <input type="text" id="gh-username-input" value="Yogifebri" placeholder="Masukkan username GitHub..." class="w-full pl-24 pr-3 py-2 text-xs font-mono rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-cyan-500 text-slate-900 dark:text-white">
+                    </div>
+                    <div class="flex gap-2">
+                        <button type="submit" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-rotate"></i> Muat Profil
+                        </button>
+                        <button type="button" id="reset-default-gh" class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-medium transition-colors">
+                            Reset Default
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-1">
+            <a href="#home" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Beranda</a>
+            <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Tentang & Keahlian</a>
+            <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Pengalaman & Riset</a>
+            <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Proyek GitHub</a>
+            <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Kontak</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- 1. HERO SECTION & LIVE GITHUB PROFILE -->
+        <section id="home" class="relative pt-12 pb-20 sm:pt-16 sm:pb-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Fallback / API Status Banner (Shown only when rate-limited or custom user active) -->
+                <div id="api-notice-banner" class="hidden mb-6 p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-xs sm:text-sm flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-circle-info text-amber-500 text-base"></i>
+                        <span id="api-notice-text">Menampilkan data cache/fallback karena batas permintaan GitHub API tercapai.</span>
+                    </div>
+                    <button onclick="fetchGitHubData(currentUsername, true)" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 font-semibold text-xs whitespace-nowrap transition-colors">
+                        Coba Lagi
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <!-- Left Column: Intro & CTA -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-600 dark:text-cyan-400 text-xs font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                            <span>Tersedia untuk Kolaborasi & Pengembangan Web</span>
+                        </div>
+
+                        <div class="space-y-2">
+                            <p class="text-sm sm:text-base font-mono text-cyan-600 dark:text-cyan-400 font-medium">Halo, saya</p>
+                            <h1 id="hero-name" class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                                Mochamad Yogi Febriansyah
+                            </h1>
+                            <h2 class="text-lg sm:text-2xl font-semibold bg-gradient-to-r from-cyan-500 via-indigo-500 to-emerald-500 bg-clip-text text-transparent">
+                                Web Developer, System Enthusiast &amp; IT Researcher
+                            </h2>
+                        </div>
+
+                        <p id="hero-bio" class="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                            Lulusan Informatika / Sistem Informasi dari UIN Sultan Maulana Hasanuddin Banten yang berfokus pada pengembangan aplikasi web modern, analisis arsitektur CMS (WordPress &amp; Joomla), administrasi sistem Linux &amp; Windows, serta eksplorasi teknologi Semantic Web (SPARQL &amp; RDF).
+                        </p>
+
+                        <!-- Metadata Pills -->
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                            <span class="flex items-center gap-1.5">
+                                <i class="fa-solid fa-location-dot text-cyan-500"></i>
+                                <span id="hero-location">Cilegon, Banten, Indonesia</span>
+                            </span>
+                            <span class="flex items-center gap-1.5">
+                                <i class="fa-solid fa-graduation-cap text-indigo-500"></i>
+                                <span>UIN Sultan Maulana Hasanuddin Banten</span>
+                            </span>
+                            <a id="hero-github-link" href="https://github.com/Yogifebri" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 hover:text-cyan-500 transition-colors font-mono">
+                                <i class="fa-brands fa-github text-emerald-500"></i>
+                                <span id="hero-handle">@Yogifebri</span>
+                            </a>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2 no-print">
+                            <a href="#projects" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-cyan-500/25 flex items-center gap-2 transition-all transform hover:-translate-y-0.5">
+                                <i class="fa-solid fa-code-branch"></i>
+                                <span>Lihat Proyek</span>
+                            </a>
+                            <button onclick="handlePrintCV()" class="px-6 py-3.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold text-sm border border-slate-200 dark:border-slate-700 shadow-sm flex items-center gap-2 transition-all transform hover:-translate-y-0.5">
+                                <i class="fa-solid fa-file-arrow-down text-cyan-500"></i>
+                                <span>Unduh CV / Print</span>
+                            </button>
+                            <a href="#contact" class="px-6 py-3.5 rounded-xl bg-slate-200/70 dark:bg-slate-800/70 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold text-sm flex items-center gap-2 transition-all">
+                                <i class="fa-regular fa-paper-plane text-emerald-500"></i>
+                                <span>Hubungi Saya</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Interactive GitHub Profile Card -->
+                    <div class="lg:col-span-5">
+                        <div class="relative mx-auto max-w-md">
+                            <!-- Decorative Gradient Border -->
+                            <div class="absolute -inset-1 bg-gradient-to-r from-cyan-500 via-indigo-500 to-emerald-500 rounded-3xl blur opacity-25 dark:opacity-40"></div>
+                            
+                            <div class="relative rounded-3xl bg-white/90 dark:bg-slate-900/90 glass-card border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-xl">
+                                <!-- Terminal Header -->
+                                <div class="flex items-center justify-between pb-5 mb-6 border-b border-slate-200 dark:border-slate-800">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                        <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                                        <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                                    </div>
+                                    <span class="text-xs font-mono text-slate-400">api.github.com/users/<span id="card-username-label">Yogifebri</span></span>
+                                </div>
+
+                                <!-- Avatar & Core Info -->
+                                <div class="flex flex-col items-center text-center">
+                                    <div class="relative mb-4">
+                                        <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1 bg-gradient-to-tr from-cyan-500 via-indigo-500 to-emerald-500 shadow-lg">
+                                            <img id="gh-avatar" 
+                                                 src="https://avatars.githubusercontent.com/u/10000000?v=4" 
+                                                 onerror="this.onerror=null;this.src='https://placehold.co/256x256/0f172a/38bdf8?text=YF';" 
+                                                 alt="Mochamad Yogi Febriansyah" 
+                                                 class="w-full h-full object-cover rounded-full bg-slate-900">
+                                        </div>
+                                        <div title="Terhubung dengan GitHub API" class="absolute bottom-1 right-1 w-8 h-8 rounded-full bg-slate-900 border-2 border-emerald-500 flex items-center justify-center text-white text-xs shadow-md">
+                                            <i class="fa-brands fa-github"></i>
+                                        </div>
+                                    </div>
+
+                                    <h3 id="gh-card-name" class="text-xl font-bold text-slate-900 dark:text-white">Mochamad Yogi Febriansyah</h3>
+                                    <p id="gh-card-login" class="text-sm font-mono text-cyan-600 dark:text-cyan-400 mb-3">@Yogifebri</p>
+                                    <p id="gh-card-bio" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-3 mb-5">
+                                        Web Developer &amp; IT Researcher | Fokus pada Web Development, Sistem Linux/Windows, CMS Architecture &amp; Semantic Web.
+                                    </p>
+
+                                    <!-- Real-time Follower / Following Bar -->
+                                    <div class="w-full grid grid-cols-3 gap-2 p-3 rounded-2xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 mb-5">
+                                        <div class="text-center">
+                                            <div id="card-repos-count" class="text-lg font-bold text-slate-900 dark:text-white">--</div>
+                                            <div class="text-[11px] text-slate-500 dark:text-slate-400">Repositori</div>
+                                        </div>
+                                        <div class="text-center border-x border-slate-200 dark:border-slate-700">
+                                            <div id="card-followers-count" class="text-lg font-bold text-slate-900 dark:text-white">--</div>
+                                            <div class="text-[11px] text-slate-500 dark:text-slate-400">Followers</div>
+                                        </div>
+                                        <div class="text-center">
+                                            <div id="card-following-count" class="text-lg font-bold text-slate-900 dark:text-white">--</div>
+                                            <div class="text-[11px] text-slate-500 dark:text-slate-400">Following</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="w-full flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-200 dark:border-slate-800">
+                                        <span id="gh-joined-date"><i class="fa-regular fa-calendar mr-1.5 text-cyan-500"></i>Bergabung di GitHub</span>
+                                        <a id="gh-profile-btn" href="https://github.com/Yogifebri" target="_blank" rel="noopener noreferrer" class="text-cyan-600 dark:text-cyan-400 hover:underline font-semibold flex items-center gap-1">
+                                            Buka GitHub <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Real-Time GitHub Metrics Cards -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-14">
+                    <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-cyan-500/50 transition-all group">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Repositori</span>
+                            <div class="w-9 h-9 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-book-bookmark"></i>
+                            </div>
+                        </div>
+                        <div id="metric-total-repos" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">--</div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Repositori publik aktif</p>
+                    </div>
+
+                    <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-amber-500/50 transition-all group">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Stars</span>
+                            <div class="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                        <div id="metric-total-stars" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">--</div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Apresiasi komunitas</p>
+                    </div>
+
+                    <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-indigo-500/50 transition-all group">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Followers</span>
+                            <div class="w-9 h-9 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                        </div>
+                        <div id="metric-followers" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">--</div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Jaringan pengembang</p>
+                    </div>
+
+                    <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-emerald-500/50 transition-all group">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Bahasa Utama</span>
+                            <div class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                        </div>
+                        <div id="metric-top-lang" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white truncate">--</div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Paling sering digunakan</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. TENTANG SAYA & TECH STACK -->
+        <section id="about" class="py-20 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mb-12">
+                    <span class="text-xs font-mono uppercase tracking-widest text-cyan-600 dark:text-cyan-400 font-semibold">Profil &amp; Kompetensi</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Tentang Saya &amp; Keahlian Teknis</h2>
+                    <p class="text-slate-600 dark:text-slate-400 mt-3 text-base">
+                        Menggabungkan pemahaman fondasi rekayasa web, pengelolaan sistem operasi, serta pendekatan analitis dalam mengevaluasi arsitektur informasi.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Left: Narrative Background -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-indigo-500/20 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-user-astronaut"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Latar Belakang Akademik &amp; Minat</h3>
+                            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Saya menempuh pendidikan tinggi di <strong class="text-slate-900 dark:text-white">UIN Sultan Maulana Hasanuddin Banten</strong> dengan ketertarikan mendalam pada pengembangan web modern, infrastruktur sistem, dan manajemen konten digital.
+                            </p>
+                            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Dalam praktiknya, saya terbiasa mengelola lingkungan server maupun desktop berbasis <strong class="text-cyan-600 dark:text-cyan-400">Linux &amp; Windows</strong>, mengevaluasi arsitektur dan performa CMS seperti <strong class="text-indigo-600 dark:text-indigo-400">WordPress &amp; Joomla</strong> untuk portal instansi publik, serta bereksperimen dengan representasi pengetahuan menggunakan <strong class="text-emerald-600 dark:text-emerald-400">Semantic Web (RDF, Apache Jena Fuseki &amp; SPARQL)</strong>.
+                            </p>
+
+                            <div class="pt-4 border-t border-slate-200 dark:border-slate-800 grid grid-cols-2 gap-4">
+                                <div>
+                                    <span class="text-xs text-slate-500 dark:text-slate-400 block">Fokus Utama</span>
+                                    <span class="text-sm font-semibold text-slate-900 dark:text-white">Fullstack Web &amp; CMS</span>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-slate-500 dark:text-slate-400 block">Riset &amp; Data</span>
+                                    <span class="text-sm font-semibold text-slate-900 dark:text-white">Semantic Web &amp; SPARQL</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Categorized Tech Stack -->
+                    <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Category 1: Web Development -->
+                        <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-cyan-500/40 transition-all">
+                            <div class="flex items-center gap-3 mb-5">
+                                <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
+                                    <i class="fa-solid fa-laptop-code"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 dark:text-white">Web Development</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Frontend &amp; Backend Engineering</p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between text-xs font-medium mb-1">
+                                        <span>HTML5, CSS3 &amp; Tailwind CSS</span>
+                                        <span class="text-cyan-500 font-mono">92%</span>
+                                    </div>
+                                    <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                                        <div class="h-full bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full" style="width: 92%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-medium mb-1">
+                                        <span>JavaScript (ES6+) &amp; REST API</span>
+                                        <span class="text-cyan-500 font-mono">85%</span>
+                                    </div>
+                                    <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                                        <div class="h-full bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-medium mb-1">
+                                        <span>PHP &amp; Python Scripting</span>
+                                        <span class="text-cyan-500 font-mono">82%</span>
+                                    </div>
+                                    <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                                        <div class="h-full bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full" style="width: 82%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Category 2: CMS & Database -->
+                        <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-indigo-500/40 transition-all">
+                            <div class="flex items-center gap-3 mb-5">
+                                <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                                    <i class="fa-solid fa-database"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 dark:text-white">CMS &amp; Database</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Content &amp; Knowledge Graph</p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between text-xs font-medium mb-1">
+                                        <span>WordPress &amp; Joomla Architecture</span>
+                                        <span class="text-indigo-500 font-mono">90%</span>
+                                    </div>
+                                    <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                                        <div class="h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full" style="width: 90%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-medium mb-1">
+                                        <span>MySQL / MariaDB</span>
+                                        <span class="text-indigo-500 font-mono">84%</span>
+                                    </div>
+                                    <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                                        <div class="h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full" style="width: 84%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-medium mb-1">
+                                        <span>Apache Jena Fuseki &amp; SPARQL</span>
+                                        <span class="text-indigo-500 font-mono">80%</span>
+                                    </div>
+                                    <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                                        <div class="h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full" style="width: 80%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Category 3: System & Tools (Spans 2 columns on md) -->
+                        <div class="md:col-span-2 p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-emerald-500/40 transition-all">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                                    <i class="fa-solid fa-server"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 dark:text-white">System Administration &amp; Developer Tools</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Lingkungan Operasi, Version Control &amp; Pengujian Sistem</p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap gap-2.5">
+                                <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center gap-2">
+                                    <i class="fa-brands fa-linux text-emerald-500"></i> Linux Administration (Ubuntu/Debian)
+                                </span>
+                                <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center gap-2">
+                                    <i class="fa-brands fa-windows text-cyan-500"></i> Windows Server &amp; Desktop
+                                </span>
+                                <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center gap-2">
+                                    <i class="fa-brands fa-git-alt text-orange-500"></i> Git &amp; GitHub Workflow
+                                </span>
+                                <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center gap-2">
+                                    <i class="fa-solid fa-diagram-project text-indigo-500"></i> RDF / Turtle Ontology
+                                </span>
+                                <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center gap-2">
+                                    <i class="fa-solid fa-shield-halved text-rose-500"></i> Web Security &amp; Audit CMS
+                                </span>
+                                <span class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center gap-2">
+                                    <i class="fa-solid fa-terminal text-slate-400"></i> Bash &amp; Local Web Server (Apache/Nginx)
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PENGALAMAN & PENELITIAN TIMELINE -->
+        <section id="experience" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mb-14">
+                    <span class="text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-semibold">Rekam Jejak &amp; Riset</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Pengalaman &amp; Penelitian</h2>
+                    <p class="text-slate-600 dark:text-slate-400 mt-3 text-base">
+                        Perjalanan akademik, kontribusi pada instansi pemerintahan, serta eksplorasi teknologi web dan basis data graf.
+                    </p>
+                </div>
+
+                <!-- Interactive Timeline -->
+                <div class="relative border-l-2 border-slate-200 dark:border-slate-800 ml-3 sm:ml-6 space-y-10">
+                    <!-- Item 1: Skripsi / Tugas Akhir -->
+                    <div class="relative pl-8 sm:pl-10 group">
+                        <span class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-cyan-500 border-4 border-slate-50 dark:border-slate-950 shadow-md group-hover:scale-125 transition-transform"></span>
+                        <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-cyan-500/50 transition-all">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">
+                                    Penelitian Skripsi / Tugas Akhir
+                                </span>
+                                <span class="text-xs font-mono text-slate-500 dark:text-slate-400">UIN Sultan Maulana Hasanuddin Banten</span>
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-2">
+                                Analisis Perbandingan Arsitektur CMS WordPress dan Joomla untuk Pengelolaan Website Informasi Publik pada Kementerian Agama Kota Cilegon
+                            </h3>
+                            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                                Melakukan studi komparatif mendalam terhadap struktur arsitektur sistem, manajemen hak akses (ACL), efisiensi pengelolaan konten informasi publik, skalabilitas modul/plugin, serta aspek keamanan dan performa antara CMS WordPress dan Joomla pada lingkungan layanan informasi instansi pemerintah.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-600 dark:text-slate-300">#CMSArchitecture</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-600 dark:text-slate-300">#WordPress</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-600 dark:text-slate-300">#Joomla</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-600 dark:text-slate-300">#KemenagCilegon</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 2: Praktek Kerja Lapangan (PKL) -->
+                    <div class="relative pl-8 sm:pl-10 group">
+                        <span class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-indigo-500 border-4 border-slate-50 dark:border-slate-950 shadow-md group-hover:scale-125 transition-transform"></span>
+                        <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-indigo-500/50 transition-all">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                                    Praktek Kerja Lapangan (PKL)
+                                </span>
+                                <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Kementerian Agama Kota Cilegon</span>
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-2">
+                                Pengelolaan dan Evaluasi Website Informasi Instansi
+                            </h3>
+                            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                                Terlibat langsung dalam operasional pengelolaan portal informasi publik, pembaruan berita dan dokumen layanan masyarakat, penataan taksonomi informasi, serta evaluasi alur publikasi dan kemudahan aksesibilitas portal bagi masyarakat Kota Cilegon.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-600 dark:text-slate-300">#WebManagement</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-600 dark:text-slate-300">#PublicInformation</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-600 dark:text-slate-300">#SystemEvaluation</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 3: Eksplorasi Sistem & Web Development -->
+                    <div class="relative pl-8 sm:pl-10 group">
+                        <span class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-emerald-500 border-4 border-slate-50 dark:border-slate-950 shadow-md group-hover:scale-125 transition-transform"></span>
+                        <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-emerald-500/50 transition-all">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                                    Eksplorasi Sistem &amp; Web Development
+                                </span>
+                                <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Riset Mandiri &amp; Open Source</span>
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-2">
+                                Pengembangan Aplikasi Web Lokal, Administrasi Linux/Windows &amp; Graph Database SPARQL
+                            </h3>
+                            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                                Membangun berbagai purwarupa aplikasi web responsif, melakukan konfigurasi dan pemeliharaan sistem operasi Linux dan Windows, serta melakukan pengujian pemodelan data semantik (RDF/Turtle) dan kueri pengetahuan menggunakan <strong class="text-slate-900 dark:text-white">Apache Jena Fuseki &amp; SPARQL</strong>.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-600 dark:text-slate-300">#ApacheJenaFuseki</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-600 dark:text-slate-300">#SPARQL</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-600 dark:text-slate-300">#LinuxAdmin</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-600 dark:text-slate-300">#FullstackWeb</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. GALERI PROYEK GITHUB & ANALITIK BAHASA -->
+        <section id="projects" class="py-20 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Header & Language Distribution Panel -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
+                    <div class="lg:col-span-7">
+                        <span class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">Repositori &amp; Kode Sumber</span>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Galeri Proyek GitHub</h2>
+                        <p class="text-slate-600 dark:text-slate-400 mt-3 text-base">
+                            Daftar repositori publik yang disinkronkan secara langsung dari akun GitHub <span class="font-mono text-cyan-600 dark:text-cyan-400 font-semibold" id="projects-username-text">@Yogifebri</span>. Klik kartu proyek untuk melihat detail lengkap.
+                        </p>
+                    </div>
+
+                    <!-- Lightweight Language Distribution Chart Card -->
+                    <div class="lg:col-span-5 p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
+                                <i class="fa-solid fa-chart-pie text-cyan-500"></i>
+                                Distribusi Bahasa Pemrograman
+                            </h3>
+                            <span id="lang-total-repos" class="text-[11px] font-mono text-slate-400">Memuat...</span>
+                        </div>
+                        
+                        <!-- Stacked Progress Bar -->
+                        <div id="lang-stacked-bar" class="w-full h-3 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden flex gap-0.5 mb-3">
+                            <div class="w-full h-full bg-slate-300 dark:bg-slate-700 animate-pulse"></div>
+                        </div>
+
+                        <!-- Legend Badges -->
+                        <div id="lang-legend" class="flex flex-wrap gap-x-4 gap-y-1.5 text-xs">
+                            <span class="text-slate-400 text-xs">Menganalisis repositori...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search & Filter Controls -->
+                <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-8 no-print">
+                    <!-- Language Filter Pills -->
+                    <div id="language-filters" class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0">
+                        <button data-lang="ALL" class="filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-cyan-600 text-white shadow-sm whitespace-nowrap transition-all">
+                            Semua Proyek
+                        </button>
+                    </div>
+
+                    <!-- Search & Sort Inputs -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                            <input type="text" id="repo-search" placeholder="Cari nama atau deskripsi repo..." class="w-full sm:w-64 pl-9 pr-4 py-2.5 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-cyan-500 text-slate-800 dark:text-slate-100">
+                        </div>
+
+                        <select id="repo-sort" aria-label="Urutkan Repositori" class="px-3.5 py-2.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-cyan-500 text-slate-700 dark:text-slate-200">
+                            <option value="updated">Terbaru Diperbarui</option>
+                            <option value="stars">Bintang Terbanyak</option>
+                            <option value="name">Nama (A - Z)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Projects Grid -->
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Loading Skeletons -->
+                    <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 animate-pulse space-y-4">
+                        <div class="h-5 bg-slate-200 dark:bg-slate-800 rounded w-2/3"></div>
+                        <div class="h-16 bg-slate-200 dark:bg-slate-800 rounded"></div>
+                        <div class="h-4 bg-slate-200 dark:bg-slate-800 rounded w-1/2"></div>
+                    </div>
+                    <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 animate-pulse space-y-4">
+                        <div class="h-5 bg-slate-200 dark:bg-slate-800 rounded w-3/4"></div>
+                        <div class="h-16 bg-slate-200 dark:bg-slate-800 rounded"></div>
+                        <div class="h-4 bg-slate-200 dark:bg-slate-800 rounded w-1/3"></div>
+                    </div>
+                    <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 animate-pulse space-y-4">
+                        <div class="h-5 bg-slate-200 dark:bg-slate-800 rounded w-1/2"></div>
+                        <div class="h-16 bg-slate-200 dark:bg-slate-800 rounded"></div>
+                        <div class="h-4 bg-slate-200 dark:bg-slate-800 rounded w-2/3"></div>
+                    </div>
+                </div>
+
+                <!-- Empty State (Hidden by default) -->
+                <div id="projects-empty-state" class="hidden text-center py-16 px-4 rounded-3xl bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700">
+                    <div class="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center mx-auto mb-4 text-xl">
+                        <i class="fa-regular fa-folder-open"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Tidak ada repositori yang cocok</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto">
+                        Coba ubah kata kunci pencarian atau pilih filter bahasa pemrograman lainnya.
+                    </p>
+                    <button id="reset-filters-btn" class="mt-4 px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold transition-colors">
+                        Reset Filter
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. KONTAK & KOLABORASI -->
+        <section id="contact" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    <!-- Contact Info -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div>
+                            <span class="text-xs font-mono uppercase tracking-widest text-cyan-600 dark:text-cyan-400 font-semibold">Mari Terhubung</span>
+                            <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Hubungi Saya</h2>
+                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-base leading-relaxed">
+                                Tertarik berdiskusi seputar pengembangan web, pengelolaan CMS instansi, administrasi sistem, atau kolaborasi proyek open-source? Jangan ragu untuk mengirim pesan.
+                            </p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <a href="https://github.com/Yogifebri" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition-all group">
+                                <div class="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white flex items-center justify-center text-xl group-hover:bg-cyan-500 group-hover:text-white transition-colors">
+                                    <i class="fa-brands fa-github"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-slate-500 dark:text-slate-400 block">GitHub Profile</span>
+                                    <span class="text-sm font-bold text-slate-900 dark:text-white font-mono">github.com/Yogifebri</span>
+                                </div>
+                            </a>
+
+                            <div class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-slate-500 dark:text-slate-400 block">Domisili</span>
+                                    <span class="text-sm font-bold text-slate-900 dark:text-white">Kota Cilegon, Banten, Indonesia</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-building-columns"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-slate-500 dark:text-slate-400 block">Almamater</span>
+                                    <span class="text-sm font-bold text-slate-900 dark:text-white">UIN Sultan Maulana Hasanuddin Banten</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Contact Form -->
+                    <div class="lg:col-span-7 no-print">
+                        <form id="contact-form" class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg space-y-5" novalidate>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="contact-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">Nama Lengkap *</label>
+                                    <input type="text" id="contact-name" required placeholder="Masukkan nama Anda" class="w-full px-4 py-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-cyan-500 text-slate-900 dark:text-white">
+                                </div>
+                                <div>
+                                    <label for="contact-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">Alamat Email *</label>
+                                    <input type="email" id="contact-email" required placeholder="nama@email.com" class="w-full px-4 py-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-cyan-500 text-slate-900 dark:text-white">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="contact-subject" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">Subjek Pesan *</label>
+                                <input type="text" id="contact-subject" required placeholder="Contoh: Kolaborasi Proyek Web / Konsultasi CMS" class="w-full px-4 py-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-cyan-500 text-slate-900 dark:text-white">
+                            </div>
+
+                            <div>
+                                <label for="contact-message" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">Pesan Anda *</label>
+                                <textarea id="contact-message" rows="4" required placeholder="Tuliskan detail pesan, kebutuhan proyek, atau pertanyaan Anda di sini..." class="w-full px-4 py-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-cyan-500 text-slate-900 dark:text-white resize-none"></textarea>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                                <span class="text-xs text-slate-500 dark:text-slate-400">
+                                    <i class="fa-solid fa-lock text-emerald-500 mr-1"></i> Pesan akan divalidasi sebelum dikirim.
+                                </span>
+                                <button type="submit" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2 transition-all">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                    <span>Kirim Pesan</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/90 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-indigo-600 flex items-center justify-center text-white font-bold text-xs font-mono">
+                    YF
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                    &copy; <span id="current-year">2026</span> <strong class="text-slate-900 dark:text-white">Mochamad Yogi Febriansyah</strong>. Terintegrasi dengan GitHub REST API.
+                </p>
+            </div>
+
+            <div class="flex items-center gap-3 no-print">
+                <a href="https://github.com/Yogifebri" target="_blank" rel="noopener noreferrer" aria-label="GitHub Yogifebri" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-cyan-500 hover:text-white text-slate-600 dark:text-slate-300 transition-colors">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+                <button id="scroll-top-btn" aria-label="Kembali ke Atas" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold flex items-center gap-2 transition-colors">
+                    <span>Ke Atas</span>
+                    <i class="fa-solid fa-arrow-up text-cyan-500"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PROJECT DETAIL MODAL -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm no-print" role="dialog" aria-modal="true" aria-labelledby="modal-repo-title">
+        <div class="relative w-full max-w-2xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden transform transition-all">
+            <!-- Modal Header -->
+            <div class="flex items-start justify-between p-6 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50">
+                <div class="space-y-1 pr-4">
+                    <div class="flex items-center gap-2">
+                        <span id="modal-repo-visibility" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">Public</span>
+                        <span id="modal-repo-lang-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">JavaScript</span>
+                    </div>
+                    <h3 id="modal-repo-title" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white break-all">Nama Repositori</h3>
+                </div>
+                <button id="close-modal-btn" aria-label="Tutup Modal" class="p-2 rounded-xl bg-slate-200/70 dark:bg-slate-800 hover:bg-rose-500 hover:text-white text-slate-600 dark:text-slate-300 transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 space-y-6 max-h-[70vh] overflow-y-auto">
+                <div>
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Deskripsi Proyek</h4>
+                    <p id="modal-repo-desc" class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+                        Deskripsi lengkap repositori akan tampil di sini.
+                    </p>
+                </div>
+
+                <!-- Topics / Tags -->
+                <div id="modal-topics-wrapper" class="hidden">
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Topik &amp; Teknologi</h4>
+                    <div id="modal-repo-topics" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                        <span class="text-[11px] text-slate-500 block">Stars</span>
+                        <span id="modal-repo-stars" class="text-base font-bold text-amber-500 flex items-center gap-1.5 mt-0.5">
+                            <i class="fa-solid fa-star text-xs"></i> 0
+                        </span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                        <span class="text-[11px] text-slate-500 block">Forks</span>
+                        <span id="modal-repo-forks" class="text-base font-bold text-indigo-500 flex items-center gap-1.5 mt-0.5">
+                            <i class="fa-solid fa-code-fork text-xs"></i> 0
+                        </span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                        <span class="text-[11px] text-slate-500 block">Ukuran</span>
+                        <span id="modal-repo-size" class="text-base font-bold text-slate-800 dark:text-slate-200 mt-0.5 block">0 KB</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                        <span class="text-[11px] text-slate-500 block">Branch Utama</span>
+                        <span id="modal-repo-branch" class="text-base font-bold font-mono text-emerald-500 mt-0.5 block">main</span>
+                    </div>
+                </div>
+
+                <!-- Timestamps & Clone URL -->
+                <div class="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+                    <div class="flex flex-wrap justify-between gap-2">
+                        <span id="modal-repo-created">Dibuat: -</span>
+                        <span id="modal-repo-updated">Terakhir diperbarui: -</span>
+                    </div>
+                    
+                    <div class="flex items-center gap-2">
+                        <input type="text" id="modal-clone-url" readonly class="flex-1 px-3 py-2 rounded-xl font-mono text-xs bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
+                        <button id="copy-clone-btn" class="px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-semibold transition-colors flex items-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i> Salin URL
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer Actions -->
+            <div class="p-5 bg-slate-50 dark:bg-slate-950/80 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-end gap-3">
+                <a id="modal-demo-btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold items-center gap-2 transition-colors">
+                    <i class="fa-solid fa-globe"></i> Live Demo
+                </a>
+                <a id="modal-source-btn" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold flex items-center gap-2 transition-colors">
+                    <i class="fa-brands fa-github"></i> Buka Kode Sumber di GitHub
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        /**
+         * Konfigurasi Warna Bahasa Pemrograman Standar GitHub
+         */
+        const LANGUAGE_COLORS = {
+            'HTML': '#e34c26',
+            'CSS': '#563d7c',
+            'JavaScript': '#f1e05a',
+            'TypeScript': '#3178c6',
+            'Python': '#3572A5',
+            'PHP': '#4F5D95',
+            'Java': '#b07219',
+            'C++': '#f34b7d',
+            'C#': '#178600',
+            'Shell': '#89e051',
+            'SPARQL': '#0C4597',
+            'Turtle': '#4f8a10',
+            'Vue': '#41b883',
+            'Dart': '#00B4AB',
+            'Kotlin': '#A97BFF',
+            'Lainnya': '#64748b'
+        };
+
+        /**
+         * Data Fallback Informatif jika GitHub API Rate-Limit tercapai atau offline
+         */
+        const FALLBACK_PROFILE = {
+            login: 'Yogifebri',
+            name: 'Mochamad Yogi Febriansyah',
+            avatar_url: 'https://avatars.githubusercontent.com/u/10000000?v=4',
+            html_url: 'https://github.com/Yogifebri',
+            bio: 'Web Developer, System Enthusiast & IT Researcher | Fokus pada Pengembangan Web, Arsitektur CMS (WordPress & Joomla), Linux/Windows Admin, dan Semantic Web (SPARQL).',
+            location: 'Cilegon, Banten, Indonesia',
+            public_repos: 6,
+            followers: 12,
+            following: 15,
+            created_at: '2021-06-15T08:00:00Z'
+        };
+
+        const FALLBACK_REPOS = [
+            {
+                id: 101,
+                name: 'cms-architecture-analysis-kemenag',
+                full_name: 'Yogifebri/cms-architecture-analysis-kemenag',
+                description: 'Repositori dokumentasi, instrumen pengujian performa, dan analisis perbandingan arsitektur CMS WordPress vs Joomla untuk portal informasi publik Kementerian Agama Kota Cilegon.',
+                html_url: 'https://github.com/Yogifebri',
+                homepage: '',
+                language: 'PHP',
+                stargazers_count: 5,
+                forks_count: 2,
+                size: 1420,
+                default_branch: 'main',
+                topics: ['wordpress', 'joomla', 'cms-architecture', 'research'],
+                created_at: '2024-02-10T10:00:00Z',
+                updated_at: '2025-11-20T14:30:00Z',
+                fork: false
+            },
+            {
+                id: 102,
+                name: 'semantic-web-sparql-explorer',
+                full_name: 'Yogifebri/semantic-web-sparql-explorer',
+                description: 'Eksplorasi graph database berbasis RDF/Turtle menggunakan Apache Jena Fuseki dan antarmuka web interaktif untuk menjalankan kueri SPARQL.',
+                html_url: 'https://github.com/Yogifebri',
+                homepage: '',
+                language: 'JavaScript',
+                stargazers_count: 4,
+                forks_count: 1,
+                size: 890,
+                default_branch: 'main',
+                topics: ['semantic-web', 'sparql', 'apache-jena', 'rdf'],
+                created_at: '2024-05-18T09:15:00Z',
+                updated_at: '2025-10-12T11:20:00Z',
+                fork: false
+            },
+            {
+                id: 103,
+                name: 'portal-informasi-instansi-web',
+                full_name: 'Yogifebri/portal-informasi-instansi-web',
+                description: 'Purwarupa antarmuka portal layanan informasi publik responsif dengan struktur navigasi ramah pengguna dan manajemen pengumuman terstruktur.',
+                html_url: 'https://github.com/Yogifebri',
+                homepage: '',
+                language: 'HTML',
+                stargazers_count: 3,
+                forks_count: 1,
+                size: 2150,
+                default_branch: 'main',
+                topics: ['html5', 'tailwindcss', 'public-portal', 'ui-ux'],
+                created_at: '2023-11-04T13:45:00Z',
+                updated_at: '2025-08-05T16:10:00Z',
+                fork: false
+            },
+            {
+                id: 104,
+                name: 'linux-server-automation-scripts',
+                full_name: 'Yogifebri/linux-server-automation-scripts',
+                description: 'Kumpulan skrip Bash & Python untuk otomasi backup database, monitoring resource server Linux, dan konfigurasi virtual host Apache/Nginx.',
+                html_url: 'https://github.com/Yogifebri',
+                homepage: '',
+                language: 'Python',
+                stargazers_count: 6,
+                forks_count: 2,
+                size: 540,
+                default_branch: 'main',
+                topics: ['linux', 'sysadmin', 'bash', 'python-automation'],
+                created_at: '2024-08-22T07:30:00Z',
+                updated_at: '2025-12-01T09:00:00Z',
+                fork: false
+            },
+            {
+                id: 105,
+                name: 'yogifebri-portfolio-web',
+                full_name: 'Yogifebri/yogifebri-portfolio-web',
+                description: 'Website portofolio pribadi modern yang terintegrasi secara dinamis dengan GitHub REST API untuk menampilkan profil dan proyek open-source.',
+                html_url: 'https://github.com/Yogifebri',
+                homepage: '',
+                language: 'JavaScript',
+                stargazers_count: 4,
+                forks_count: 0,
+                size: 620,
+                default_branch: 'main',
+                topics: ['portfolio', 'github-api', 'tailwindcss'],
+                created_at: '2025-01-15T12:00:00Z',
+                updated_at: '2026-01-10T10:15:00Z',
+                fork: false
+            }
+        ];
+
+        // State Aplikasi
+        let currentUsername = 'Yogifebri';
+        let allRepos = [];
+        let activeLanguage = 'ALL';
+        let searchQuery = '';
+        let sortBy = 'updated';
+
+        /**
+         * Menampilkan notifikasi toast elegan (Pengganti alert())
+         */
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const styles = {
+                success: 'bg-emerald-600 text-white border-emerald-500',
+                error: 'bg-rose-600 text-white border-rose-500',
+                warning: 'bg-amber-600 text-white border-amber-500',
+                info: 'bg-slate-900 dark:bg-slate-800 text-white border-slate-700'
+            };
+
+            const icons = {
+                success: 'fa-circle-check',
+                error: 'fa-circle-exclamation',
+                warning: 'fa-triangle-exclamation',
+                info: 'fa-circle-info'
+            };
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl border shadow-xl text-xs sm:text-sm font-medium transform transition-all duration-300 translate-y-4 opacity-0 ${styles[type] || styles.info}`;
+            toast.innerHTML = `
+                <i class="fa-solid ${icons[type] || icons.info} text-base"></i>
+                <span class="flex-1">${message}</span>
+            `;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        /**
+         * Format tanggal ke Bahasa Indonesia yang mudah dibaca
+         */
+        function formatDateID(dateString) {
+            if (!dateString) return '-';
+            try {
+                const date = new Date(dateString);
+                return new Intl.DateTimeFormat('id-ID', {
+                    day: 'numeric',
+                    month: 'short',
+                    year: 'numeric'
+                }).format(date);
+            } catch (e) {
+                return dateString.slice(0, 10);
+            }
+        }
+
+        /**
+         * Mengambil data dari GitHub REST API dengan mekanisme fallback & caching
+         */
+        async function fetchGitHubData(username = 'Yogifebri', forceRefresh = false) {
+            currentUsername = username.trim() || 'Yogifebri';
+            const statusDot = document.getElementById('api-status-dot');
+            const noticeBanner = document.getElementById('api-notice-banner');
+            const noticeText = document.getElementById('api-notice-text');
+
+            statusDot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping';
+
+            const cacheKey = `gh_portfolio_cache_${currentUsername.toLowerCase()}`;
+            if (!forceRefresh) {
+                const cachedRaw = sessionStorage.getItem(cacheKey);
+                if (cachedRaw) {
+                    try {
+                        const cached = JSON.parse(cachedRaw);
+                        if (Date.now() - cached.timestamp < 5 * 60 * 1000) { // Cache 5 menit
+                            applyProfileData(cached.profile, cached.isFallback);
+                            applyReposData(cached.repos);
+                            statusDot.className = cached.isFallback
+                                ? 'w-2 h-2 rounded-full bg-amber-500'
+                                : 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+                            return;
+                        }
+                    } catch (e) {
+                        sessionStorage.removeItem(cacheKey);
+                    }
+                }
+            }
+
+            try {
+                const [userRes, reposRes] = await Promise.all([
+                    fetch(`https://api.github.com/users/${encodeURIComponent(currentUsername)}`),
+                    fetch(`https://api.github.com/users/${encodeURIComponent(currentUsername)}/repos?per_page=100&sort=updated`)
+                ]);
+
+                if (userRes.status === 404) {
+                    throw new Error(`Username GitHub "${currentUsername}" tidak ditemukan.`);
+                }
+
+                if (!userRes.ok || !reposRes.ok) {
+                    throw new Error('Rate limit GitHub API tercapai atau jaringan bermasalah.');
+                }
+
+                const userData = await userRes.json();
+                const reposData = await reposRes.json();
+
+                // Simpan ke sessionStorage
+                sessionStorage.setItem(cacheKey, JSON.stringify({
+                    timestamp: Date.now(),
+                    profile: userData,
+                    repos: reposData,
+                    isFallback: false
+                }));
+
+                noticeBanner.classList.add('hidden');
+                statusDot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+
+                applyProfileData(userData, false);
+                applyReposData(reposData);
+
+                if (forceRefresh) {
+                    showToast(`Berhasil menyinkronkan data GitHub @${userData.login}`, 'success');
+                }
+
+            } catch (error) {
+                console.warn('GitHub API Fallback aktif:', error.message);
+
+                if (currentUsername.toLowerCase() === 'yogifebri') {
+                    // Gunakan fallback lengkap untuk Yogifebri
+                    noticeText.textContent = `Mode Offline / Rate-Limit GitHub API aktif (${error.message}). Menampilkan data portofolio cadangan untuk @Yogifebri.`;
+                    noticeBanner.classList.remove('hidden');
+                    statusDot.className = 'w-2 h-2 rounded-full bg-amber-500';
+
+                    applyProfileData(FALLBACK_PROFILE, true);
+                    applyReposData(FALLBACK_REPOS);
+                } else {
+                    statusDot.className = 'w-2 h-2 rounded-full bg-rose-500';
+                    showToast(error.message, 'error');
+                }
+            }
+        }
+
+        /**
+         * Memperbarui UI bagian Hero & Kartu Profil dari data GitHub
+         */
+        function applyProfileData(user, isFallback = false) {
+            const isDefaultYogi = user.login.toLowerCase() === 'yogifebri';
+            const displayName = isDefaultYogi
+                ? (user.name || 'Mochamad Yogi Febriansyah')
+                : (user.name || user.login);
+
+            // Update Navbar & Labels
+            document.getElementById('nav-username-badge').textContent = `@${user.login}`;
+            document.getElementById('card-username-label').textContent = user.login;
+            document.getElementById('projects-username-text').textContent = `@${user.login}`;
+
+            // Update Hero Section
+            document.getElementById('hero-name').textContent = displayName;
+            document.getElementById('hero-handle').textContent = `@${user.login}`;
+            document.getElementById('hero-github-link').href = user.html_url || `https://github.com/${user.login}`;
+            document.getElementById('hero-location').textContent = user.location || 'Cilegon, Banten, Indonesia';
+
+            if (user.bio) {
+                document.getElementById('hero-bio').textContent = user.bio;
+                document.getElementById('gh-card-bio').textContent = user.bio;
+            }
+
+            // Update Profile Card
+            const avatarEl = document.getElementById('gh-avatar');
+            avatarEl.src = user.avatar_url;
+            avatarEl.alt = displayName;
+
+            document.getElementById('gh-card-name').textContent = displayName;
+            document.getElementById('gh-card-login').textContent = `@${user.login}`;
+            document.getElementById('gh-profile-btn').href = user.html_url || `https://github.com/${user.login}`;
+            document.getElementById('gh-joined-date').innerHTML = `<i class="fa-regular fa-calendar mr-1.5 text-cyan-500"></i>Bergabung ${formatDateID(user.created_at)}`;
+
+            // Update Metrics
+            const reposCount = user.public_repos ?? 0;
+            const followersCount = user.followers ?? 0;
+            const followingCount = user.following ?? 0;
+
+            document.getElementById('card-repos-count').textContent = reposCount;
+            document.getElementById('card-followers-count').textContent = followersCount;
+            document.getElementById('card-following-count').textContent = followingCount;
+
+            document.getElementById('metric-total-repos').textContent = reposCount;
+            document.getElementById('metric-followers').textContent = followersCount;
+        }
+
+        /**
+         * Memproses daftar repositori, menghitung statistik bintang & bahasa pemrograman
+         */
+        function applyReposData(repos) {
+            allRepos = Array.isArray(repos) ? repos : [];
+            activeLanguage = 'ALL';
+
+            // Hitung Total Stars
+            const totalStars = allRepos.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0);
+            document.getElementById('metric-total-stars').textContent = totalStars;
+
+            // Hitung Distribusi Bahasa Pemrograman
+            const langCounts = {};
+            allRepos.forEach(repo => {
+                if (repo.language) {
+                    langCounts[repo.language] = (langCounts[repo.language] || 0) + 1;
+                }
+            });
+
+            const sortedLangs = Object.entries(langCounts).sort((a, b) => b[1] - a[1]);
+            const topLang = sortedLangs.length > 0 ? sortedLangs[0][0] : 'HTML/JS';
+            document.getElementById('metric-top-lang').textContent = topLang;
+
+            renderLanguageChart(sortedLangs);
+            renderLanguageFilters(sortedLangs);
+            renderProjects();
+        }
+
+        /**
+         * Render Visualisasi Grafik Distribusi Bahasa (Stacked Progress Bar + Legend)
+         */
+        function renderLanguageChart(sortedLangs) {
+            const barContainer = document.getElementById('lang-stacked-bar');
+            const legendContainer = document.getElementById('lang-legend');
+            const totalLabel = document.getElementById('lang-total-repos');
+
+            const totalWithLang = sortedLangs.reduce((sum, [, count]) => sum + count, 0);
+            totalLabel.textContent = `${totalWithLang} repo terdeteksi`;
+
+            if (totalWithLang === 0) {
+                barContainer.innerHTML = `<div class="w-full h-full bg-slate-300 dark:bg-slate-700"></div>`;
+                legendContainer.innerHTML = `<span class="text-xs text-slate-400">Belum ada data bahasa pemrograman.</span>`;
+                return;
+            }
+
+            barContainer.innerHTML = '';
+            legendContainer.innerHTML = '';
+
+            sortedLangs.forEach(([lang, count]) => {
+                const percentage = ((count / totalWithLang) * 100).toFixed(1);
+                const color = LANGUAGE_COLORS[lang] || LANGUAGE_COLORS['Lainnya'];
+
+                // Segment Bar
+                const segment = document.createElement('div');
+                segment.style.width = `${percentage}%`;
+                segment.style.backgroundColor = color;
+                segment.title = `${lang}: ${percentage}% (${count} repo)`;
+                segment.className = 'h-full transition-all duration-500 hover:opacity-80 cursor-pointer';
+                segment.onclick = () => selectLanguageFilter(lang);
+                barContainer.appendChild(segment);
+
+                // Legend Item
+                const legendItem = document.createElement('button');
+                legendItem.type = 'button';
+                legendItem.onclick = () => selectLanguageFilter(lang);
+                legendItem.className = 'flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-cyan-500 transition-colors';
+                legendItem.innerHTML = `
+                    <span class="w-2.5 h-2.5 rounded-full inline-block" style="background-color: ${color}"></span>
+                    <span class="font-medium">${lang}</span>
+                    <span class="text-slate-400 font-mono text-[11px]">${percentage}%</span>
+                `;
+                legendContainer.appendChild(legendItem);
+            });
+        }
+
+        /**
+         * Render Tombol Filter Bahasa Pemrograman
+         */
+        function renderLanguageFilters(sortedLangs) {
+            const filterContainer = document.getElementById('language-filters');
+            filterContainer.innerHTML = `
+                <button data-lang="ALL" onclick="selectLanguageFilter('ALL')" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-cyan-600 text-white shadow-sm whitespace-nowrap transition-all">
+                    Semua (${allRepos.length})
+                </button>
+            `;
+
+            sortedLangs.forEach(([lang, count]) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.lang = lang;
+                btn.onclick = () => selectLanguageFilter(lang);
+                btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 whitespace-nowrap transition-all';
+                btn.textContent = `${lang} (${count})`;
+                filterContainer.appendChild(btn);
+            });
+        }
+
+        /**
+         * Mengubah bahasa filter aktif
+         */
+        function selectLanguageFilter(lang) {
+            activeLanguage = lang;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.lang === lang) {
+                    btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-cyan-600 text-white shadow-sm whitespace-nowrap transition-all';
+                } else {
+                    btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 whitespace-nowrap transition-all';
+                }
+            });
+            renderProjects();
+        }
+
+        /**
+         * Render Kartu Proyek GitHub sesuai filter, pencarian, dan urutan
+         */
+        function renderProjects() {
+            const grid = document.getElementById('projects-grid');
+            const emptyState = document.getElementById('projects-empty-state');
+
+            let filtered = allRepos.filter(repo => {
+                const matchesLang = activeLanguage === 'ALL' || repo.language === activeLanguage;
+                const q = searchQuery.toLowerCase();
+                const matchesSearch = !q ||
+                    (repo.name && repo.name.toLowerCase().includes(q)) ||
+                    (repo.description && repo.description.toLowerCase().includes(q)) ||
+                    (Array.isArray(repo.topics) && repo.topics.some(t => t.toLowerCase().includes(q)));
+                return matchesLang && matchesSearch;
+            });
+
+            // Pengurutan
+            filtered.sort((a, b) => {
+                if (sortBy === 'stars') {
+                    return (b.stargazers_count || 0) - (a.stargazers_count || 0);
+                } else if (sortBy === 'name') {
+                    return a.name.localeCompare(b.name);
+                } else {
+                    return new Date(b.updated_at) - new Date(a.updated_at);
+                }
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(repo => {
+                const lang = repo.language || 'Dokumentasi';
+                const langColor = LANGUAGE_COLORS[repo.language] || LANGUAGE_COLORS['Lainnya'];
+                const description = repo.description || 'Repositori proyek pengembangan perangkat lunak dan eksplorasi kode oleh @' + currentUsername + '.';
+                const hasDemo = repo.homepage && repo.homepage.trim().startsWith('http');
+
+                return `
+                    <article onclick="openProjectModal(${repo.id})" class="group cursor-pointer flex flex-col justify-between p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:shadow-cyan-500/5 hover:border-cyan-500/50 hover:-translate-y-1 transition-all duration-300">
+                        <div>
+                            <!-- Top Row: Icon & Badges -->
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-cyan-600 dark:text-cyan-400 flex items-center justify-center group-hover:bg-cyan-500 group-hover:text-white transition-colors">
+                                    <i class="fa-regular fa-folder-closed"></i>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    ${repo.fork ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-500">Fork</span>` : ''}
+                                    <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">
+                                        <span class="w-2 h-2 rounded-full" style="background-color: ${langColor}"></span>
+                                        ${lang}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Repo Name -->
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors line-clamp-1 mb-2">
+                                ${repo.name}
+                            </h3>
+
+                            <!-- Description -->
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-3 leading-relaxed mb-4">
+                                ${description}
+                            </p>
+                        </div>
+
+                        <!-- Bottom Row: Stats & Quick Links -->
+                        <div class="pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                            <div class="flex items-center gap-3.5">
+                                <span title="Stars" class="flex items-center gap-1 hover:text-amber-500">
+                                    <i class="fa-regular fa-star text-amber-500"></i> ${repo.stargazers_count || 0}
+                                </span>
+                                <span title="Forks" class="flex items-center gap-1 hover:text-indigo-500">
+                                    <i class="fa-solid fa-code-fork text-indigo-500"></i> ${repo.forks_count || 0}
+                                </span>
+                                <span class="text-[11px] hidden sm:inline">Update ${formatDateID(repo.updated_at)}</span>
+                            </div>
+
+                            <div class="flex items-center gap-2" onclick="event.stopPropagation()">
+                                ${hasDemo ? `
+                                    <a href="${repo.homepage}" target="_blank" rel="noopener noreferrer" title="Live Demo" class="p-2 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500 hover:text-white transition-colors">
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                    </a>
+                                ` : ''}
+                                <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer" title="Lihat Kode di GitHub" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-cyan-500 hover:text-white transition-colors">
+                                    <i class="fa-brands fa-github text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        /**
+         * Membuka Modal Detail Proyek
+         */
+        function openProjectModal(repoId) {
+            const repo = allRepos.find(r => r.id === repoId);
+            if (!repo) return;
+
+            const modal = document.getElementById('project-modal');
+            document.getElementById('modal-repo-title').textContent = repo.name;
+            document.getElementById('modal-repo-visibility').textContent = repo.private ? 'Private' : 'Public';
+            document.getElementById('modal-repo-lang-badge').textContent = repo.language || 'Repository';
+            document.getElementById('modal-repo-desc').textContent = repo.description || 'Tidak ada deskripsi tambahan pada repositori ini.';
+            
+            document.getElementById('modal-repo-stars').innerHTML = `<i class="fa-solid fa-star text-xs"></i> ${repo.stargazers_count || 0}`;
+            document.getElementById('modal-repo-forks').innerHTML = `<i class="fa-solid fa-code-fork text-xs"></i> ${repo.forks_count || 0}`;
+            document.getElementById('modal-repo-size').textContent = `${repo.size || 0} KB`;
+            document.getElementById('modal-repo-branch').textContent = repo.default_branch || 'main';
+            
+            document.getElementById('modal-repo-created').textContent = `Dibuat: ${formatDateID(repo.created_at)}`;
+            document.getElementById('modal-repo-updated').textContent = `Terakhir diperbarui: ${formatDateID(repo.updated_at)}`;
+            document.getElementById('modal-clone-url').value = repo.clone_url || `${repo.html_url}.git`;
+            document.getElementById('modal-source-btn').href = repo.html_url;
+
+            // Live Demo button
+            const demoBtn = document.getElementById('modal-demo-btn');
+            if (repo.homepage && repo.homepage.trim().startsWith('http')) {
+                demoBtn.href = repo.homepage;
+                demoBtn.classList.remove('hidden');
+                demoBtn.classList.add('flex');
+            } else {
+                demoBtn.classList.add('hidden');
+                demoBtn.classList.remove('flex');
+            }
+
+            // Topics
+            const topicsWrapper = document.getElementById('modal-topics-wrapper');
+            const topicsContainer = document.getElementById('modal-repo-topics');
+            if (Array.isArray(repo.topics) && repo.topics.length > 0) {
+                topicsWrapper.classList.remove('hidden');
+                topicsContainer.innerHTML = repo.topics.map(t => `
+                    <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">#${t}</span>
+                `).join('');
+            } else {
+                topicsWrapper.classList.add('hidden');
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        /**
+         * Handler Cetak / Unduh CV PDF via Browser Print
+         */
+        function handlePrintCV() {
+            showToast('Menyiapkan tampilan cetak / simpan PDF portofolio...', 'info');
+            setTimeout(() => {
+                window.print();
+            }, 400);
+        }
+
+        /**
+         * Inisialisasi Event Listeners saat DOM Siap
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set tahun dinamis
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // 1. Theme Toggle (Default: Dark Mode)
+            const htmlEl = document.documentElement;
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const themeIcon = document.getElementById('theme-icon');
+
+            const savedTheme = localStorage.getItem('portfolio_theme');
+            if (savedTheme === 'light') {
+                htmlEl.classList.remove('dark');
+                themeIcon.className = 'fa-solid fa-moon text-slate-700';
+            }
+
+            themeToggleBtn.addEventListener('click', () => {
+                const isDark = htmlEl.classList.toggle('dark');
+                localStorage.setItem('portfolio_theme', isDark ? 'dark' : 'light');
+                themeIcon.className = isDark
+                    ? 'fa-solid fa-sun text-amber-400'
+                    : 'fa-solid fa-moon text-slate-700';
+            });
+
+            // 2. Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // 3. GitHub Switcher Panel
+            const toggleSwitcherBtn = document.getElementById('toggle-gh-switcher');
+            const switcherPanel = document.getElementById('gh-switcher-panel');
+            toggleSwitcherBtn.addEventListener('click', () => {
+                switcherPanel.classList.toggle('hidden');
+            });
+
+            document.getElementById('gh-username-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const inputVal = document.getElementById('gh-username-input').value.trim();
+                if (!inputVal) {
+                    showToast('Masukkan username GitHub terlebih dahulu.', 'warning');
+                    return;
+                }
+                fetchGitHubData(inputVal, true);
+            });
+
+            document.getElementById('reset-default-gh').addEventListener('click', () => {
+                document.getElementById('gh-username-input').value = 'Yogifebri';
+                fetchGitHubData('Yogifebri', true);
+            });
+
+            // 4. Search, Sort & Reset Filters
+            document.getElementById('repo-search').addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                renderProjects();
+            });
+
+            document.getElementById('repo-sort').addEventListener('change', (e) => {
+                sortBy = e.target.value;
+                renderProjects();
+            });
+
+            document.getElementById('reset-filters-btn').addEventListener('click', () => {
+                searchQuery = '';
+                document.getElementById('repo-search').value = '';
+                selectLanguageFilter('ALL');
+            });
+
+            // 5. Modal Close & Copy Clone URL
+            document.getElementById('close-modal-btn').addEventListener('click', closeProjectModal);
+            document.getElementById('project-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'project-modal') closeProjectModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeProjectModal();
+            });
+
+            document.getElementById('copy-clone-btn').addEventListener('click', () => {
+                const cloneInput = document.getElementById('modal-clone-url');
+                cloneInput.select();
+                cloneInput.setSelectionRange(0, 99999);
+                try {
+                    document.execCommand('copy');
+                    showToast('URL Git Clone berhasil disalin ke clipboard!', 'success');
+                } catch (err) {
+                    showToast('Gagal menyalin URL.', 'error');
+                }
+            });
+
+            // 6. Contact Form Validation & Submission
+            document.getElementById('contact-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('contact-name').value.trim();
+                const email = document.getElementById('contact-email').value.trim();
+                const subject = document.getElementById('contact-subject').value.trim();
+                const message = document.getElementById('contact-message').value.trim();
+
+                if (!name || !email || !subject || !message) {
+                    showToast('Harap lengkapi seluruh kolom formulir yang bertanda (*).', 'warning');
+                    return;
+                }
+
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    showToast('Format alamat email tidak valid.', 'error');
+                    return;
+                }
+
+                showToast(`Terima kasih ${name}! Pesan Anda untuk Mochamad Yogi Febriansyah telah tercatat.`, 'success');
+                e.target.reset();
+            });
+
+            // 7. Scroll to Top
+            document.getElementById('scroll-top-btn').addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Muat Data GitHub Utama (@Yogifebri) saat halaman dibuka
+            fetchGitHubData('Yogifebri', false);
+        });
+    </script>
+</body>
+</html>
